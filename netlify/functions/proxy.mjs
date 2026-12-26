@@ -3,6 +3,7 @@
 import fetch from 'node-fetch';
 import { URL } from 'url'; // Use Node.js built-in URL
 import crypto from 'crypto'; // 导入 crypto 模块用于密码哈希
+import { PASSWORD } from '../../password-config.js';
 
 // --- Configuration (Read from Environment Variables) ---
 const DEBUG_ENABLED = process.env.DEBUG === 'true';
@@ -96,7 +97,7 @@ function validateAuth(event) {
     const timestamp = params.get('t');
     
     // 获取服务器端密码哈希
-    const serverPassword = process.env.PASSWORD;
+    const serverPassword = PASSWORD;
     if (!serverPassword) {
         console.error('服务器未设置 PASSWORD 环境变量，代理访问被拒绝');
         return false;

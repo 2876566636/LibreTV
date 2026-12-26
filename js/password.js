@@ -8,8 +8,8 @@ function isPasswordProtected() {
     // 只检查普通密码
     const pwd = window.__ENV__ && window.__ENV__.PASSWORD;
     
-    // 检查普通密码是否有效
-    return typeof pwd === 'string' && pwd.length === 64 && !/^0+$/.test(pwd);
+    // 检查普通密码是否有效（64 位十六进制 SHA-256 哈希，且不能是全 0 占位）
+    return typeof pwd === 'string' && /^[0-9a-f]{64}$/i.test(pwd) && !/^0+$/.test(pwd);
 }
 
 /**

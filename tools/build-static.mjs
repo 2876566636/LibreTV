@@ -21,6 +21,7 @@ const ENTRIES = [
     'player.html',
     'about.html',
     'manifest.json',
+    'password-config.js',
     'robots.txt',
     'service-worker.js',
     'css',

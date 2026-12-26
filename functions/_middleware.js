@@ -1,4 +1,5 @@
 import { sha256 } from '../js/sha256.js';
+import { PASSWORD } from '../password-config.js';
 
 export async function onRequest(context) {
   const { request, env, next } = context;
@@ -9,7 +10,7 @@ export async function onRequest(context) {
     let html = await response.text();
     
     // 处理普通密码
-    const password = env.PASSWORD || "";
+    const password = PASSWORD;
     let passwordHash = "";
     if (password) {
       passwordHash = await sha256(password);

@@ -10,6 +10,8 @@
  * - 上游 body 一律流式透传，只有文本才读取并重写 M3U8
  */
 
+import { PASSWORD } from '../../password-config.js';
+
 const CACHE_TTL = 86400; // 秒
 const MAX_RECURSION = 5;
 const DEFAULT_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36';
@@ -27,7 +29,8 @@ export async function onRequest(context) {
         return jsonResponse({ success: false, error: '无效的代理请求。路径应为 /proxy/<经过编码的URL>' }, 400);
     }
 
-    const password = env && env.PASSWORD;
+    // 登录密码取自统一配置
+    const password = PASSWORD;
     if (!password) {
         return jsonResponse({ success: false, error: '服务器未设置 PASSWORD 环境变量，代理访问被拒绝' }, 401);
     }

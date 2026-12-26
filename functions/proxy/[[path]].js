@@ -1,5 +1,7 @@
 // functions/proxy/[[path]].js
 
+import { PASSWORD } from '../../password-config.js';
+
 // --- 配置 (现在从 Cloudflare 环境变量读取) ---
 // 在 Cloudflare Pages 设置 -> 函数 -> 环境变量绑定 中设置以下变量:
 // CACHE_TTL (例如 86400)
@@ -79,7 +81,7 @@ export async function onRequest(context) {
         const timestamp = url.searchParams.get('t');
         
         // 获取服务器端密码
-        const serverPassword = env.PASSWORD;
+        const serverPassword = PASSWORD;
         if (!serverPassword) {
             console.error('服务器未设置 PASSWORD 环境变量，代理访问被拒绝');
             return false;

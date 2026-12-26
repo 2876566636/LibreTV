@@ -1,3 +1,5 @@
+import { PASSWORD } from '../../password-config.js';
+
 // Netlify Edge Function to inject environment variables into HTML
 export default async (request, context) => {
   const url = new URL(request.url);
@@ -29,7 +31,8 @@ export default async (request, context) => {
   }
   
   // Replace the placeholder with actual environment variable
-  const password = Netlify.env.get('PASSWORD') || '';
+  // 登录密码取自统一配置
+  const password = PASSWORD;
   let passwordHash = '';
   if (password) {
     passwordHash = await sha256(password);

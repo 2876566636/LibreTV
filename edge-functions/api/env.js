@@ -9,9 +9,12 @@
  * DOMContentLoaded 之前把 window.__ENV__.PASSWORD 覆盖成真实哈希。
  */
 
+import { PASSWORD } from '../../password-config.js';
+
 export async function onRequest(context) {
     const env = (context && context.env) || {};
-    const password = env.PASSWORD || '';
+    // 登录密码取自统一配置
+    const password = PASSWORD;
 
     let hash = '';
     if (password) {

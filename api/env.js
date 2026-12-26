@@ -9,9 +9,10 @@
  */
 
 import crypto from 'node:crypto';
+import { PASSWORD } from '../password-config.js';
 
 export default function handler(req, res) {
-    const password = process.env.PASSWORD || '';
+    const password = PASSWORD;
     const hash = password
         ? crypto.createHash('sha256').update(password).digest('hex')
         : '';

@@ -264,5 +264,14 @@
 
     <!-- EdgeOne 等无法改写 HTML 的平台：由边缘函数下发真实密码哈希（其它平台 404 不影响） -->
     <script src="/api/env" defer onerror="void 0"></script>
+
+    <!-- 兜底：静态构建/无服务端注入时，直接在浏览器用统一密码配置计算哈希 -->
+    <script type="module">
+        import { PASSWORD } from '/password-config.js';
+        window.__ENV__ = window.__ENV__ || {};
+        if (!/^[0-9a-f]{64}$/i.test(window.__ENV__.PASSWORD || '') || /^0+$/.test(window.__ENV__.PASSWORD)) {
+            window.__ENV__.PASSWORD = window._jsSha256 ? window._jsSha256(PASSWORD) : '';
+        }
+    </script>
 </body>
 </html>

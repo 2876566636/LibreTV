@@ -10,6 +10,7 @@ import dns from 'dns';
 import http from 'http';
 import https from 'https';
 import dotenv from 'dotenv';
+import { PASSWORD } from './password-config.js';
 
 dotenv.config();
 
@@ -18,7 +19,7 @@ const __dirname = path.dirname(__filename);
 
 const config = {
   port: process.env.PORT || 8080,
-  password: process.env.PASSWORD || '',
+  password: PASSWORD,
   corsOrigin: process.env.CORS_ORIGIN || '*',
   // 采集站响应普遍 2-10s，5s 太紧会把正常但偏慢的源判成超时
   timeout: parseInt(process.env.REQUEST_TIMEOUT || '12000'),
